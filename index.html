@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09131e">
+  <meta name="description" content="一份藏在冬日小镇里的圣诞心意。">
+  <title>星光落进你的小镇</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="experience" id="experience">
+    <div class="sky-grain" aria-hidden="true"></div>
+    <canvas id="snow" aria-hidden="true"></canvas>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="星光落进你的小镇，回到开始">
+        <span class="brand-star">✳</span>
+        <span>THE LITTLE WINTER<span class="brand-sub">A CHRISTMAS STORY</span></span>
+      </a>
+      <div class="top-actions">
+        <button id="music-button" class="music-button" aria-pressed="false" aria-label="开启背景音乐">♫ <span>音乐关</span></button>
+        <span class="top-note"><span class="top-note-dot"></span> A LITTLE MAGIC FOR YOU</span>
+      </div>
+    </header>
+
+    <section class="scene village-scene" id="village" aria-label="冬日小镇">
+      <svg class="village-art" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="飘雪夜色中的圣诞小镇，中央是一棵圣诞树">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#111d2a"/><stop offset=".55" stop-color="#263b47"/><stop offset="1" stop-color="#6c7770"/></linearGradient>
+          <linearGradient id="snowhill" x2="0" y2="1"><stop stop-color="#b9c9c4"/><stop offset="1" stop-color="#738c89"/></linearGradient>
+          <linearGradient id="snowfront" x2="0" y2="1"><stop stop-color="#c5d3ca"/><stop offset="1" stop-color="#738887"/></linearGradient>
+          <linearGradient id="pine" x2="1" y2="1"><stop stop-color="#304d42"/><stop offset=".5" stop-color="#1b3932"/><stop offset="1" stop-color="#102a28"/></linearGradient>
+          <linearGradient id="tree" x2="1" y2="1"><stop stop-color="#527261"/><stop offset=".48" stop-color="#284e3d"/><stop offset="1" stop-color="#17392f"/></linearGradient>
+          <linearGradient id="house" x2="0" y2="1"><stop stop-color="#856b57"/><stop offset="1" stop-color="#584b42"/></linearGradient>
+          <linearGradient id="house2" x2="0" y2="1"><stop stop-color="#9b7661"/><stop offset="1" stop-color="#66564c"/></linearGradient>
+          <radialGradient id="moonGlow"><stop stop-color="#f8ddb1" stop-opacity=".55"/><stop offset="1" stop-color="#f8ddb1" stop-opacity="0"/></radialGradient>
+          <radialGradient id="lampGlow"><stop stop-color="#ffd791" stop-opacity=".65"/><stop offset="1" stop-color="#ffd791" stop-opacity="0"/></radialGradient>
+          <radialGradient id="treeGlow"><stop stop-color="#f8d59a" stop-opacity=".24"/><stop offset="1" stop-color="#f8d59a" stop-opacity="0"/></radialGradient>
+          <pattern id="windowPattern" width="38" height="45" patternUnits="userSpaceOnUse"><rect width="38" height="45" fill="#584940"/><path d="M0 12h38M0 26h38M0 40h38" stroke="#ad9178" stroke-opacity=".22"/></pattern>
+          <filter id="blur"><feGaussianBlur stdDeviation="10"/></filter>
+          <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+        </defs>
+        <rect width="1440" height="900" fill="url(#sky)"/>
+        <circle cx="1052" cy="170" r="220" fill="url(#moonGlow)"/>
+        <circle cx="1052" cy="170" r="38" fill="#f3e3bf" opacity=".8"/>
+        <path d="M0 427L190 282 332 391 468 248 610 400 768 286 927 408 1083 280 1264 409 1385 318 1440 356V660H0Z" fill="#3c5558" opacity=".55"/>
+        <path d="M210 411L468 248 610 400 773 286 913 396 1083 280 1261 406" fill="none" stroke="#a9beb4" stroke-opacity=".21" stroke-width="5"/>
+        <path d="M0 490Q245 405 447 469T842 457T1440 432V900H0Z" fill="#647f7c"/>
+        <path d="M0 552Q190 482 366 509T699 512T1054 492T1440 501V900H0Z" fill="url(#snowhill)"/>
+        <!-- distant trees -->
+        <g fill="#304e45" opacity=".85">
+          <path d="M40 535l40-136 42 136zM115 527l30-112 35 112zM258 505l38-140 43 140zM378 506l36-120 40 120zM1100 504l38-147 47 147zM1238 513l47-157 50 157zM1348 500l37-130 40 130z"/>
+        </g>
+        <!-- left cottage -->
+        <g>
+          <path d="M326 485V370l115-81 118 81v142z" fill="url(#house)"/>
+          <path d="M303 377L441 273 582 377 570 392 441 308 315 394Z" fill="#4a4140"/>
+          <path d="M303 370L441 265 582 370 570 381 441 300 315 382Z" fill="#d2dfd7"/>
+          <path d="M337 390h210v113H337z" fill="url(#windowPattern)" opacity=".55"/>
+          <rect x="371" y="398" width="59" height="68" rx="3" fill="#eabf77"/>
+          <rect x="378" y="405" width="45" height="54" fill="#ffe2a0"/>
+          <path d="M400 405v54m-22-27h45" stroke="#755743" stroke-width="5"/>
+          <rect x="465" y="391" width="54" height="112" rx="26" fill="#53433a"/>
+          <rect x="471" y="397" width="42" height="104" rx="20" fill="#795c46"/>
+          <circle cx="502" cy="451" r="3" fill="#e9c98b"/>
+          <path d="M348 475q105 16 195-3" fill="none" stroke="#deebe0" stroke-width="8" opacity=".75"/>
+          <path d="M486 305v-48h25v67" fill="#66534a"/>
+          <path d="M482 258h33" stroke="#d7e3da" stroke-width="8" stroke-linecap="round"/>
+          <path d="M495 244q-14-14 3-25t-3-24" fill="none" stroke="#dce8df" stroke-opacity=".3" stroke-width="8" stroke-linecap="round"/>
+        </g>
+        <!-- right cottage -->
+        <g>
+          <path d="M1009 521V385l111-84 122 85v150z" fill="url(#house2)"/>
+          <path d="M987 391l133-103 145 103-10 15-135-83-121 83z" fill="#4a4040"/>
+          <path d="M986 383l134-103 145 103-11 13-134-84-121 85z" fill="#d1dfd7"/>
+          <path d="M1022 405h208v119h-208z" fill="url(#windowPattern)" opacity=".4"/>
+          <rect x="1045" y="420" width="58" height="69" rx="3" fill="#5b4840"/>
+          <rect x="1051" y="426" width="46" height="57" fill="#ffdd95"/>
+          <path d="M1074 426v57m-23-29h46" stroke="#785b46" stroke-width="5"/>
+          <rect x="1142" y="416" width="60" height="69" rx="3" fill="#5b4840"/>
+          <rect x="1148" y="422" width="48" height="57" fill="#eecb89"/>
+          <path d="M1172 422v57m-24-29h48" stroke="#785b46" stroke-width="5"/>
+          <path d="M1025 500q100 12 207-1" fill="none" stroke="#dce8df" stroke-width="8" opacity=".7"/>
+        </g>
+        <path d="M0 667Q243 559 454 592Q625 616 764 591Q982 553 1182 595Q1348 614 1440 580V900H0Z" fill="url(#snowfront)"/>
+        <path d="M0 738Q241 678 426 702Q663 741 853 690Q1091 644 1440 703V900H0Z" fill="#8fa9a3" opacity=".5"/>
+        <path d="M566 900Q622 766 744 706Q851 662 877 608" fill="none" stroke="#e2e8d9" stroke-opacity=".3" stroke-width="40"/>
+        <!-- fir trees -->
+        <g fill="url(#pine)">
+          <path d="M130 650l42-110h-18l39-96h-17l35-91 35 91h-17l39 96h-18l44 110z"/>
+          <path d="M1233 670l43-112h-17l40-100h-17l36-94 36 94h-18l40 100h-18l45 112z"/>
+          <path d="M60 720l40-98H83l34-84h-15l31-78 32 78h-15l35 84h-17l42 98z"/>
+        </g>
+        <g fill="none" stroke="#c6d9ce" stroke-width="8" stroke-linecap="round" opacity=".75">
+          <path d="M160 541q47 14 92 0M174 476q38 12 73 0M1251 560q44 12 95 0M1274 490q32 11 67 0M82 628q43 12 87 0"/>
+        </g>
+        <!-- tree glow -->
+        <ellipse cx="751" cy="488" rx="245" ry="280" fill="url(#treeGlow)"/>
+        <rect x="736" y="593" width="32" height="63" rx="5" fill="#705647"/>
+        <path d="M593 606l51-93h-25l53-89h-23l52-86h-20l71-126 70 126h-20l52 86h-23l53 89h-25l51 93z" fill="url(#tree)"/>
+        <g fill="none" stroke="#c8d9ca" stroke-width="9" stroke-linecap="round" opacity=".75">
+          <path d="M700 347q50 15 101 0M674 433q76 20 154 0M646 522q102 25 211 0M616 606q132 28 273 0"/>
+        </g>
+        <g fill="none" stroke="#e5c27c" stroke-width="2" opacity=".8">
+          <path d="M701 340Q763 388 808 344M673 421Q753 479 831 426M643 512Q752 576 860 515M613 596Q754 660 891 598"/>
+        </g>
+        <g fill="#ffe4a0">
+          <circle cx="717" cy="358" r="3"/><circle cx="754" cy="372" r="3"/><circle cx="793" cy="359" r="3"/><circle cx="694" cy="441" r="3"/><circle cx="734" cy="457" r="3"/><circle cx="779" cy="457" r="3"/><circle cx="813" cy="444" r="3"/><circle cx="665" cy="529" r="3"/><circle cx="711" cy="550" r="3"/><circle cx="756" cy="557" r="3"/><circle cx="805" cy="551" r="3"/><circle cx="842" cy="530" r="3"/><circle cx="640" cy="610" r="3"/><circle cx="700" cy="631" r="3"/><circle cx="753" cy="640" r="3"/><circle cx="810" cy="631" r="3"/><circle cx="865" cy="611" r="3"/>
+        </g>
+        <g fill="#b8796d"><circle cx="728" cy="413" r="8"/><circle cx="793" cy="400" r="7"/><circle cx="702" cy="502" r="8"/><circle cx="799" cy="496" r="8"/><circle cx="745" cy="584" r="9"/><circle cx="836" cy="584" r="7"/></g>
+        <g fill="#e6c68b"><circle cx="764" cy="398" r="6"/><circle cx="750" cy="488" r="7"/><circle cx="679" cy="583" r="7"/><circle cx="795" cy="589" r="7"/></g>
+        <path d="M752 190l6 17 18 1-14 11 4 18-14-10-15 10 5-18-14-11 18-1z" fill="#ffdda0"/>
+        <!-- street lamp -->
+        <circle cx="925" cy="494" r="110" fill="url(#lampGlow)"/>
+        <g fill="#30413b"><rect x="919" y="491" width="8" height="148" rx="4"/><path d="M905 636h36l6 9h-47zM905 470h36l-5 27h-26zM903 470l20-13 20 13z"/><circle cx="923" cy="454" r="4"/></g>
+        <path d="M912 474h23l-3 19h-17z" fill="#ffe1a0"/>
+        <!-- presents -->
+        <rect x="799" y="630" width="47" height="38" rx="2" fill="#9b625a"/><path d="M819 630v38m-20-24h47" stroke="#e4c08a" stroke-width="5"/>
+        <rect x="851" y="640" width="34" height="28" rx="2" fill="#dbc59b"/><path d="M867 640v28m-16-18h34" stroke="#a76b5e" stroke-width="4"/>
+        <g fill="#e3ebe1" opacity=".7"><ellipse cx="505" cy="706" rx="35" ry="5"/><ellipse cx="1007" cy="694" rx="49" ry="6"/><ellipse cx="286" cy="752" rx="54" ry="6"/><ellipse cx="1176" cy="773" rx="62" ry="7"/></g>
+        <!-- interactive targets -->
+        <g class="hotspot" data-light="window" role="button" tabindex="0" aria-label="点亮窗边的灯">
+          <circle class="hotspot-halo" cx="400" cy="431" r="38"/><circle class="hotspot-ring" cx="400" cy="431" r="25"/><text x="400" y="437">✦</text>
+        </g>
+        <g class="hotspot" data-light="street" role="button" tabindex="0" aria-label="点亮街角的灯">
+          <circle class="hotspot-halo" cx="923" cy="478" r="38"/><circle class="hotspot-ring" cx="923" cy="478" r="25"/><text x="923" y="484">✦</text>
+        </g>
+        <g class="hotspot" data-light="gift" role="button" tabindex="0" aria-label="点亮树下的礼物">
+          <circle class="hotspot-halo" cx="822" cy="645" r="38"/><circle class="hotspot-ring" cx="822" cy="645" r="25"/><text x="822" y="651">✦</text>
+        </g>
+        <g class="hotspot tree-trigger locked" id="tree-trigger" role="button" tabindex="0" aria-label="点亮三盏灯后开启树顶的星星">
+          <circle class="hotspot-halo" cx="752" cy="211" r="43"/><circle class="hotspot-ring" cx="752" cy="211" r="27"/><text x="752" y="217">✦</text>
+        </g>
+      </svg>
+    </section>
+
+    <section class="scene universe-scene" id="universe" aria-label="星河圣诞树" hidden>
+      <canvas id="galaxy" aria-hidden="true"></canvas>
+      <div class="universe-haze" aria-hidden="true"></div>
+      <div class="distant-town" aria-hidden="true">
+        <svg viewBox="0 0 120 65">
+          <path d="M5 57Q59 45 115 57" fill="none" stroke="#d7ddc9" stroke-opacity=".6"/>
+          <path d="M43 52V33l17-14 17 14v19" fill="#6c6659"/>
+          <path d="M39 34l21-18 21 18" fill="none" stroke="#e6decb" stroke-width="3"/>
+          <rect x="49" y="35" width="7" height="9" fill="#ffe1a0"/><rect x="65" y="35" width="7" height="9" fill="#ffe1a0"/>
+          <path d="M23 52l9-27 9 27M80 52l9-32 10 32" fill="#41594d"/>
+          <circle cx="60" cy="39" r="20" fill="#e9c58f" opacity=".12"/>
+        </svg>
+        <span>小镇依然在这里</span>
+      </div>
+      <div class="universe-stars" aria-label="星星里的故事">
+        <button class="star-button star-one" data-star="0" aria-label="打开第一颗星星"><span>✦</span><small>01</small></button>
+        <button class="star-button star-two" data-star="1" aria-label="打开第二颗星星"><span>✦</span><small>02</small></button>
+        <button class="star-button star-three" data-star="2" aria-label="打开第三颗星星"><span>✦</span><small>03</small></button>
+      </div>
+    </section>
+
+    <div class="intro" id="intro">
+      <div class="eyebrow"><span></span> A WINTER MADE FOR YOU</div>
+      <h1>星光落进<br><em>你的小镇</em><span class="title-spark">✳</span></h1>
+      <p>在雪落下来的夜晚，<br>有一座小镇，悄悄为你留着灯。</p>
+      <div class="intro-line"></div>
+      <p class="instruction" id="instruction">点亮小镇里的三处微光，<br>看看今晚藏着什么。</p>
+    </div>
+
+    <div class="universe-intro" id="universe-intro" hidden>
+      <div class="eyebrow"><span></span> A SKY FULL OF WISHES</div>
+      <h2>原来，星光<br>一直都<span>在等你。</span></h2>
+      <p>点开星星，听听它们想说的话。</p>
+      <button class="back-button" id="back-button">← <span>回到小镇</span></button>
+    </div>
+
+    <footer class="footer" id="village-footer">
+      <div class="progress-label"><span>THE LITTLE LIGHTS</span><strong id="progress">00 <i>/</i> 03</strong></div>
+      <div class="progress-track"><span id="progress-bar"></span></div>
+      <span class="footer-hint" id="footer-hint">点击闪烁的光点，慢慢探索</span>
+    </footer>
+    <div class="corner-note" aria-hidden="true">MADE OF SNOW &amp; STARDUST <span>✦</span></div>
+
+    <dialog id="story-dialog" aria-labelledby="dialog-title">
+      <button class="dialog-close" id="dialog-close" aria-label="关闭">×</button>
+      <span class="dialog-ornament">✳</span>
+      <p class="dialog-kicker" id="dialog-kicker"></p>
+      <h2 id="dialog-title"></h2>
+      <div class="dialog-rule"></div>
+      <p class="dialog-text" id="dialog-text"></p>
+      <button class="dialog-next" id="dialog-next">收下这束光 <span>↗</span></button>
+    </dialog>
+  </main>
+  <script type="module" src="app.mjs"></script>
+</body>
+</html>
